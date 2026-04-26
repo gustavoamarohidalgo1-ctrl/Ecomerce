@@ -8,17 +8,57 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject private var cart = CartStore()
+    @StateObject private var favorites = FavoritesStore()
+    @StateObject private var addressBook = AddressBookStore()
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            NavigationStack {
+                CatalogView()
+            }
+            .tabItem {
+                Label("Tienda", systemImage: "bag")
+            }
+
+            NavigationStack {
+                CartView()
+            }
+            .tabItem {
+                Label("Carrito", systemImage: "cart")
+            }
+            .badge(cart.itemCount)
+
+            NavigationStack {
+                FavoritesView()
+            }
+            .tabItem {
+                Label("Favoritos", systemImage: "heart")
+            }
+            .badge(favorites.count)
+
+            NavigationStack {
+                OrdersView()
+            }
+            .tabItem {
+                Label("Pedidos", systemImage: "shippingbox")
+            }
+
+            NavigationStack {
+                AccountView()
+            }
+            .tabItem {
+                Label("Cuenta", systemImage: "person")
+            }
         }
-        .padding()
+        .environmentObject(cart)
+        .environmentObject(favorites)
+        .environmentObject(addressBook)
     }
 }
 
-#Preview {
-    ContentView()
+struct ContentView_Previews: PreviewProvider {
+    static var previews: some View {
+        ContentView()
+    }
 }
